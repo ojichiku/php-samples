@@ -7,7 +7,7 @@
     </section>
     <x-ad-slot />
     <section aria-labelledby="tools-heading">
-        <div class="section-heading"><h2 id="tools-heading">ツールを選ぶ</h2><span class="muted">17個のツールが利用できます</span></div>
+        <div class="section-heading"><h2 id="tools-heading">ツールを選ぶ</h2><span class="muted">18個のツールが利用できます</span></div>
         <div class="tool-grid">
             <article class="tool-card available">
                 <div class="card-top"><span class="tool-icon" aria-hidden="true">Aa</span><span class="badge">利用できます</span></div>
@@ -110,6 +110,12 @@
                 <h3>色コード変換</h3>
                 <p>色見本を確認しながらHEXとRGBを相互に変換します。</p>
                 <a class="button" href="{{ route('color.code') }}">色コードを変換する <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="tool-card available">
+                <div class="card-top"><span class="tool-icon" aria-hidden="true">UTC</span><span class="badge">利用できます</span></div>
+                <h3>Unix時刻変換</h3>
+                <p>Unix時刻の秒・ミリ秒と、UTC・日本時間の日時を相互に変換します。</p>
+                <a class="button" href="{{ route('unix.time.converter') }}">Unix時刻を変換する <span aria-hidden="true">→</span></a>
             </article>
             <article class="tool-card upcoming">
                 <div class="card-top"><span class="tool-icon" aria-hidden="true">◎</span><span class="badge neutral">準備中</span></div>

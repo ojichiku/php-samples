@@ -46,6 +46,7 @@ class AdvertisingTest extends TestCase
             '/radix-converter' => 2,
             '/character-encoding' => 2,
             '/color-code' => 2,
+            '/unix-time-converter' => 2,
             '/text-tools' => 2,
         ];
         foreach ($expectedSlots as $path => $count) {

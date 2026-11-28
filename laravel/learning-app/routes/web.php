@@ -21,6 +21,7 @@ Route::view('/url-encoding', 'tools.url-encoding')->name('url.encoding');
 Route::view('/radix-converter', 'tools.radix-converter')->name('radix.converter');
 Route::view('/character-encoding', 'tools.character-encoding')->name('character.encoding');
 Route::view('/color-code', 'tools.color-code')->name('color.code');
+Route::view('/unix-time-converter', 'tools.unix-time-converter')->name('unix.time.converter');
 Route::view('/time-tools', 'tools.time-tools')->name('time.tools');
 Route::view('/date-tools', 'tools.date-tools')->name('date.tools');
 Route::get('/calendar', CalendarController::class)->name('calendar');

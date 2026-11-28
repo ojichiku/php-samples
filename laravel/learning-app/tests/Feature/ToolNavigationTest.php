@@ -65,7 +65,8 @@ class ToolNavigationTest extends TestCase
             ->assertSee(route('url.encoding'))
             ->assertSee(route('radix.converter'))
             ->assertSee(route('character.encoding'))
-            ->assertSee(route('color.code'));
+            ->assertSee(route('color.code'))
+            ->assertSee(route('unix.time.converter'));
 
         $inputs = [
             'tabular.converter' => 'input-file',
@@ -76,6 +77,7 @@ class ToolNavigationTest extends TestCase
             'radix.converter' => 'radix-integer',
             'character.encoding' => 'encoding-file',
             'color.code' => 'color-input',
+            'unix.time.converter' => 'unix-timestamp',
         ];
         foreach ($inputs as $name => $inputId) {
             $url = route($name);

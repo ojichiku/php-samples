@@ -304,5 +304,6 @@ YAMLの構文チェック、コメントを保つ整形、YAMLとJSONの相互�
 | `/radix-converter` | 10進数の `255` を16進数の `FF` に変換。整数を2〜36進の間で変換できます。 |
 | `/character-encoding` | UTF-8とCP932、LFとCRLFを指定して別ファイルへ保存。CP932で保持できない文字は位置を表示し、候補がそろう場合は置換内容を確認して保存できます。[確認手順](tests/fixtures/character-encoding/README.md) |
 | `/color-code` | `#369` を `#336699` と `rgb(51, 102, 153)` に変換し、色見本を確認します。 |
+| `/unix-time-converter` | ログなどのUnix時刻を秒・ミリ秒で入力し、UTCと日本時間を表示。日時からUnix時刻への変換もできます。 |
 
 3画面の変換処理はブラウザー内で動きます。ローカルサーバーを広告仮枠付きで起動すると、`npm run test:browser:conversion-tools` で操作と結果を確認できます。

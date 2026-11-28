@@ -36,6 +36,7 @@
                 <a href="{{ route('radix.converter') }}" @if($active === 'radix-converter') aria-current="page" @endif>基数変換</a>
                 <a href="{{ route('character.encoding') }}" @if($active === 'character-encoding') aria-current="page" @endif>文字コード・改行</a>
                 <a href="{{ route('color.code') }}" @if($active === 'color-code') aria-current="page" @endif>色コード変換</a>
+                <a href="{{ route('unix.time.converter') }}" @if($active === 'unix-time-converter') aria-current="page" @endif>Unix時刻変換</a>
                 <a href="{{ route('text.tools') }}" @if($active === 'text-tools') aria-current="page" @endif>テキストツール</a>
             </nav>
         </div>

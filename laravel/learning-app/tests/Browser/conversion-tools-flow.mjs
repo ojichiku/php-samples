@@ -137,16 +137,116 @@ async function checkColor(page) {
     await input.fill('#369');
 }
 
+/**
+ * @param {import('playwright').Page} page Unix時刻変換のページ。
+ * @returns {Promise<void>} 初期値、両方向、失敗後・設定変更後の再計算とコピーを確認する。
+ */
+async function checkUnixTime(page) {
+    const direction = page.locator('#unix-direction');
+    const timestamp = page.locator('#unix-timestamp');
+    const datetime = page.locator('#unix-datetime');
+    const utc = page.locator('#unix-utc-result');
+    const jst = page.locator('#unix-jst-result');
+    const seconds = page.locator('#unix-seconds-result');
+    const milliseconds = page.locator('#unix-milliseconds-result');
+    const copyUtc = page.getByRole('button', { name: 'UTCをコピー', exact: true });
+    const copyJst = page.getByRole('button', { name: '日本時間をコピー', exact: true });
+    const copyMilliseconds = page.getByRole('button', { name: 'ミリ秒をコピー', exact: true });
+
+    assert.equal(await direction.inputValue(), 'timestamp');
+    assert.equal(await page.locator('#unix-unit').inputValue(), 'seconds');
+    assert(await datetime.isHidden());
+    assert(await copyUtc.isDisabled());
+    assert(await copyJst.isDisabled());
+    await timestamp.fill('0');
+    assert.equal(await utc.textContent(), '1970-01-01 00:00:00');
+    assert.equal(await jst.textContent(), '1970-01-01 09:00:00');
+    await copyUtc.click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '1970-01-01 00:00:00');
+    await copyJst.click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '1970-01-01 09:00:00');
+
+    await page.locator('#unix-unit').selectOption('milliseconds');
+    await timestamp.fill('-1');
+    assert.equal(await utc.textContent(), '1969-12-31 23:59:59.999');
+    await timestamp.fill('1.5');
+    assert.equal(await timestamp.getAttribute('aria-invalid'), 'true');
+    assert.equal(await utc.textContent(), '');
+    assert(await copyUtc.isDisabled());
+    assert(await copyJst.isDisabled());
+
+    await direction.selectOption('datetime');
+    assert(await timestamp.isHidden());
+    assert.equal(await page.locator('#unix-timezone').inputValue(), 'jst');
+    await datetime.fill('1970-01-01 08:59:59.999');
+    assert.equal(await seconds.textContent(), '-0.001');
+    assert.equal(await milliseconds.textContent(), '-1');
+    await copyMilliseconds.click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '-1');
+    await page.locator('#unix-timezone').selectOption('utc');
+    assert.equal(await milliseconds.textContent(), '32399999');
+    await datetime.fill('2026-02-29 00:00:00');
+    assert(await page.locator('#unix-datetime-error').isVisible());
+    assert(await copyMilliseconds.isDisabled());
+    assert.equal(await seconds.textContent(), '');
+
+    await datetime.fill('2024-02-29 00:00:00.010');
+    const copySeconds = page.getByRole('button', { name: '秒をコピー', exact: true });
+    await page.evaluate(() => {
+        window.originalClipboardWrite = navigator.clipboard.writeText;
+        navigator.clipboard.writeText = async () => { throw new Error('clipboard blocked'); };
+    });
+    await copySeconds.click();
+    assert.equal(await page.locator('#unix-status').textContent(), '結果を選択しました。手動でコピーしてください。');
+    assert.equal(await page.evaluate(() => window.getSelection().toString()), '1709164800.01');
+    await page.evaluate(() => {
+        navigator.clipboard.writeText = window.originalClipboardWrite;
+        delete window.originalClipboardWrite;
+    });
+
+    await direction.selectOption('timestamp');
+    assert.equal(await timestamp.inputValue(), '1.5');
+    assert(await copyUtc.isDisabled());
+    await page.locator('#unix-unit').selectOption('seconds');
+    assert.equal(await utc.textContent(), '1970-01-01 00:00:01.500');
+    assert.equal(await jst.textContent(), '1970-01-01 09:00:01.500');
+    for (const rejectWrite of [false, true]) {
+        await page.evaluate(() => {
+            window.originalClipboardWrite = navigator.clipboard.writeText;
+            navigator.clipboard.writeText = () => new Promise((resolve, reject) => {
+                window.finishUnixClipboardWrite = shouldReject => {
+                    if (shouldReject) reject(new Error('clipboard blocked'));
+                    else resolve();
+                };
+            });
+        });
+        await copyUtc.click();
+        await timestamp.fill('2');
+        await page.evaluate(async shouldReject => {
+            window.finishUnixClipboardWrite(shouldReject);
+            await Promise.resolve();
+            navigator.clipboard.writeText = window.originalClipboardWrite;
+            delete window.originalClipboardWrite;
+            delete window.finishUnixClipboardWrite;
+        }, rejectWrite);
+        assert.equal(await page.locator('#unix-status').textContent(), '');
+        assert.equal(await utc.textContent(), '1970-01-01 00:00:02');
+        await timestamp.fill('1.5');
+    }
+    assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
+}
+
 const tools = [
     { menu: '基数変換', card: '基数を変換する', path: 'radix-converter', check: checkRadix },
     { menu: '文字コード・改行', card: '文字コード・改行を変換する', path: 'character-encoding', check: checkEncoding },
     { menu: '色コード変換', card: '色コードを変換する', path: 'color-code', check: checkColor },
+    { menu: 'Unix時刻変換', card: 'Unix時刻を変換する', path: 'unix-time-converter', check: checkUnixTime },
 ];
 
 const browser = await chromium.launch();
 try {
     for (const width of [320, 390, 1280]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+        const page = await browser.newPage({ viewport: { width, height: 900 }, timezoneId: 'America/Los_Angeles', permissions: ['clipboard-read', 'clipboard-write'] });
         const errors = [];
         const outbound = [];
         const requests = [];
@@ -161,7 +261,7 @@ try {
             return route.abort();
         });
         assert.equal((await page.goto(base.href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 17);
+        assert.equal(await page.locator('.tool-card.available').count(), 18);
         if (artifacts && width !== 320) await page.screenshot({ path: `${artifacts}/menu-${width}.png`, fullPage: true });
         for (const tool of tools) {
             await page.getByRole('navigation').getByRole('link', { name: tool.menu, exact: true }).click();
@@ -188,7 +288,7 @@ try {
         assert.deepEqual(errors, []);
         assert.deepEqual(outbound, []);
         await page.close();
-        console.log(`変換ツール3画面: ${width}pxで成功`);
+        console.log(`変換ツール4画面: ${width}pxで成功`);
     }
 } finally {
     await browser.close();

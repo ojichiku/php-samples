@@ -1,0 +1,41 @@
+.unix-time-converter {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.unix-time-converter :is(.unix-fields, .unix-direction-fields:not([hidden])) {
+    display: grid;
+    gap: .5rem;
+}
+
+.unix-time-converter .unix-fields :is(label, h2) {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: .35rem 0 0;
+}
+
+.unix-time-converter .unix-fields :is(select, input, pre) {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #97aaa1;
+    border-radius: 10px;
+    background: #fff;
+    padding: .55rem .7rem;
+    color: inherit;
+}
+
+.unix-time-converter .unix-fields pre {
+    min-height: 2.6rem;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.unix-time-converter .unix-fields :is(.field-help, .unix-error, .copy-status) {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.unix-time-converter .unix-error {
+    color: #9c291d;
+}
