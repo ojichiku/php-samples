@@ -1,7 +1,6 @@
 {{-- time.toolsのGET画面。都市選択・計測・日時差はtime-tools.jsがブラウザー内だけで処理する。 --}}
 <x-layout title="時間ツール" active="time-tools">
     <section class="page-heading compact">
-        <x-tool-back-link />
         <h1 class="tool-title">時間ツール</h1>
         <p class="lead">時刻を比べる・時間を測る・差を計算する。設定・記録は再読み込みやページ終了で消えます。</p>
     </section>

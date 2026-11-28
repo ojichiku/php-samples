@@ -52,7 +52,7 @@ const { chromium } = require('playwright');
             };
             assert.equal(await page.locator('[data-tab]').count(), 4);
             assert.equal(await page.locator('#example,#transfer,#batch-toggle').count(), 0);
-            assert.equal(await page.locator('nav[aria-label="共通メニュー"] a[aria-current="page"]').innerText(), 'テキストツール');
+            assert.equal(await page.locator('.site-header a.brand[aria-current="page"]').count(), 0);
             await input.fill(' A \n\n\n B ');
             await page.locator('[name=blank][value=collapse]').check();
             await run(); assert.equal(await out.inputValue(), 'A\n\nB');

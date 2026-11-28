@@ -5,7 +5,6 @@
     </x-slot:head>
 
     <header class="page-heading compact">
-        <x-tool-back-link />
         <h1 class="tool-title">YAMLチェック・JSON変換</h1>
         <p class="lead">YAMLのチェック・整形とJSONへの変換を行います。入力はこのブラウザー内で処理します。</p>
     </header>

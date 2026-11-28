@@ -22,15 +22,13 @@ class CalculationToolsTest extends TestCase
     }
 
     /**
-     * 共通メニューとツール一覧の両方から日常計算に移動できる。
+     * 日常計算は一覧カードから開ける。
      *
-     * @return void メニュー内のリンクと一覧カードをそれぞれ確認する。
+     * @return void 一覧カードのリンクと件数を確認する。
      */
-    public function test_calculation_tools_are_discoverable_from_menu_and_catalog(): void
+    public function test_calculation_tools_are_discoverable_from_catalog(): void
     {
         $href = 'href="'.route('calculation.tools').'"';
-        $this->get('/calendar')->assertOk()
-            ->assertSeeInOrder(['<nav aria-label="共通メニュー">', $href, '>日常計算</a>', '</nav>'], false);
         $this->get('/')->assertOk()
             ->assertSeeInOrder(['<h3>日常計算ツール</h3>', $href, '日常計算ツールを開く'], false)
             ->assertSee('18個のツール');

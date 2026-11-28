@@ -18,7 +18,7 @@ await page.getByRole('link',{name:'単位を換算する',exact:false}).click();
 assert.equal(new URL(page.url()).pathname,new URL(origin+'/unit-converter').pathname);
 await page.locator('#unit-inputs').waitFor({state:'visible'});
 await page.waitForFunction(()=>document.getElementById('unit-inputs')&&!document.getElementById('unit-inputs').disabled);
-assert.equal(await page.locator('.site-header nav a[aria-current="page"]').innerText(),'単位換算');
+assert.equal(await page.locator('.site-header a.brand[aria-current="page"]').count(), 0);
 assert.equal(await page.locator('.ad-slot').count(),2);
 assert.ok(await page.evaluate(()=>{const ads=document.querySelectorAll('.ad-slot'),tool=document.getElementById('unit-converter');return ads[0].getBoundingClientRect().bottom<=tool.getBoundingClientRect().top&&tool.getBoundingClientRect().bottom<=ads[1].getBoundingClientRect().top;}));
 // 初期読込後の通信だけを記録し、計算/コピー操作で要求が発生しないことを確認する。

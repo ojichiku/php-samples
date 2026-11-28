@@ -26,7 +26,7 @@ if(remote && process.env.ALLOW_REMOTE_TESTS!=='1') throw new Error('Remote verif
   await page.getByRole('link',{name:'日付・元号を調べる',exact:false}).click();
   assert.equal(new URL(page.url()).pathname,new URL(origin+'/date-tools').pathname);
   await page.locator('#western-date').waitFor();
-  assert.equal(await page.locator('.site-header nav a[aria-current="page"]').innerText(),'日付・元号');
+  assert.equal(await page.locator('.site-header a.brand[aria-current="page"]').count(), 0);
   assert.equal(await page.locator('.ad-slot').count(),2);
   assert.ok(await page.evaluate(()=>{
    const ads=document.querySelectorAll('.ad-slot'), tool=document.getElementById('date-tools');

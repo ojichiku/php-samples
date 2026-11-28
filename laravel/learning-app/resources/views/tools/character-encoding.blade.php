@@ -6,7 +6,6 @@
 
     <div class="character-encoding">
         <header class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">文字コード・改行変換</h1>
             <p class="lead">テキストファイルの文字コードと改行を確認し、変更したファイルを保存できます。</p>
         </header>

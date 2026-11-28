@@ -5,7 +5,6 @@
     </x-slot:head>
 
     <header class="page-heading compact">
-        <x-tool-back-link />
         <h1 class="tool-title">一般電卓</h1>
         <p class="lead">式を入力するか、画面のキーを押して計算できます。入力内容は計算のためにサーバーへ送りません。</p>
     </header>

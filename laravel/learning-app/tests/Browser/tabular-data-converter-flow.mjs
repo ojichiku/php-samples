@@ -17,7 +17,7 @@ try {
         await page.route('**/*', route => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort());
 
         assert.equal((await page.goto(new URL('/', url).href)).status(), 200);
-        await page.getByRole('navigation').getByRole('link', { name: '表データ変換' }).click();
+        await page.getByRole('link', { name: '表データを変換する' }).click();
         await page.waitForURL('**/tabular-data-converter');
 
         const file = page.locator('#input-file');

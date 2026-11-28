@@ -1,7 +1,6 @@
 {{-- unit.converterのGET画面。単位候補と結果はunit-converter.jsが作り、PHPへ数値を送信しない。 --}}
 <x-layout title="単位換算ツール" active="unit-converter">
     <section class="page-heading compact">
-        <x-tool-back-link />
         <span class="badge">8分類の換算と早見表</span>
         <h1 class="tool-title" id="page-title">単位換算ツール</h1>
         <p id="page-description">ヤードやポンド、デシリットルからジュールまで。単位を選んで換算し、早見表で意味や関係も確認できます。</p>

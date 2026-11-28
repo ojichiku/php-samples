@@ -19,7 +19,7 @@ class DateToolsTest extends TestCase
             ->assertSee('日付計算')->assertSee('年齢')->assertSee('1873年1月1日')
             ->assertSee('data-date-inputs disabled', false)->assertSee('JavaScriptが必要');
         $this->get('/')->assertOk()->assertSee(route('date.tools'))->assertSee('18個のツール');
-        $this->get('/calendar')->assertOk()->assertSee(route('date.tools'));
+        $this->get('/calendar')->assertOk()->assertSee(route('tools.index'));
         $this->post('/date-tools', ['birthday' => '2000-02-29'])->assertStatus(405);
     }
 

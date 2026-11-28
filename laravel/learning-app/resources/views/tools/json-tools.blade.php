@@ -4,7 +4,6 @@
     </x-slot:head>
 
     <header class="page-heading compact">
-        <x-tool-back-link />
         <h1 class="tool-title">JSONチェック・ファイル変換</h1>
         <p class="lead">入力はこのブラウザー内で処理します。</p>
     </header>

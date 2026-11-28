@@ -46,5 +46,4 @@
 @media(max-width:650px){#date-tools .workspace {grid-template-columns:1fr;gap:20px;}#date-tools nav {grid-template-columns:repeat(2,minmax(0,1fr));}#date-tools nav button:last-child {grid-column:1/-1;}#date-tools section {padding:18px 14px;}#date-tools .actions button {flex:1;padding:8px 10px;}#date-tools .output {min-height:140px;}#date-tools th,#date-tools td {padding:8px 6px;font-size:14px;}}
 
 .date-tools-shell > .page-heading {padding:24px 0 12px;}
-.date-tools-shell .back-link {margin-bottom:12px;}
 .date-tools-shell > .ad-slot {margin-block:24px;}

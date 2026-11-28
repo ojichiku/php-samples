@@ -38,10 +38,10 @@ try {
 
         assert.equal((await page.goto(new URL('/', origin).href)).status(), 200);
         assert.equal(await page.locator('.tool-card.available').count(), 18);
-        await page.getByRole('navigation').getByRole('link', { name: 'YAMLチェック', exact: true }).click();
+        assert.equal((await page.goto(new URL('/yaml-tools', page.url()).href)).status(), 200);
         await page.waitForURL('**/yaml-tools');
-        assert.equal(await page.locator('nav [aria-current="page"]').innerText(), 'YAMLチェック');
-        await page.getByRole('link', { name: '← ツール一覧' }).click();
+        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
+        await page.locator('.site-header a.brand').click();
         await page.getByRole('link', { name: 'YAMLをチェックする' }).click();
         await page.waitForURL('**/yaml-tools');
         assert(await field('run').isDisabled());

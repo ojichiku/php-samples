@@ -4,6 +4,7 @@ import './unit-converter.js';
 import './date-tools.js';
 import './text-tools.js';
 import './browser-password.js';
+import './tool-catalog.js';
 
 const result = document.querySelector('#generated-password');
 const copyButton = document.querySelector('#copy-password');

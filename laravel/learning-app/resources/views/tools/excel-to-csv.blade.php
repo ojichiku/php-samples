@@ -4,7 +4,6 @@
     </x-slot:head>
 
     <header class="page-heading compact">
-        <x-tool-back-link />
         <h1 class="tool-title">Excel・ODSからCSVへ</h1>
         <p class="lead">シートごとにCSVへ変換し、ZIPでまとめて保存します。入力ファイルはサーバーに送信されません。</p>
     </header>

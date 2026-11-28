@@ -6,7 +6,6 @@
 
     <div class="color-code-tool">
         <header class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">色コード変換</h1>
             <p class="lead">HEXまたはRGBの色コードを入力すると、色見本と両方の形式が表示されます。</p>
         </header>

@@ -6,7 +6,6 @@
 
     <div class="url-encoding">
         <header class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">URLエンコード・デコード</h1>
             <p class="lead">URLのパス1区間やクエリの値1件を変換します。</p>
         </header>

@@ -5,7 +5,6 @@
     </x-slot:head>
 
     <div class="tabular-data-converter">
-        <x-tool-back-link />
         <h1 class="tool-title">表データコンバーター</h1>
         <p>CSV・TSVを確認して、Excel・OpenOffice用のファイルに変換します。</p>
         <p class="notice">ファイルの確認と変換はブラウザー内で行います。ファイルはサーバーに送信されません。</p>

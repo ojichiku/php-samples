@@ -19,20 +19,18 @@ class GeneralCalculatorTest extends TestCase
             ->assertSee('id="calculator" inert', false)
             ->assertSee('angle-indicator', false)->assertSee('度 DEG')
             ->assertSee('JavaScriptを有効に')
-            ->assertSeeInOrder(['href="'.$url.'"', 'aria-current="page"', '一般電卓</a>'], false);
+            ->assertSee('<h1 class="tool-title">一般電卓', false);
         $this->post($url, ['expression' => '2+3'])->assertMethodNotAllowed();
     }
 
     /**
-     * 共通メニューと一覧カードの双方に入口を表示する。
+     * 一覧カードに入口を表示する。
      *
      * @return void リンクの順、名称、公開件数を検証する。
      */
-    public function test_the_calculator_is_linked_from_the_menu_and_catalog(): void
+    public function test_the_calculator_is_linked_from_the_catalog(): void
     {
         $href = 'href="'.route('general.calculator').'"';
-        $this->get(route('calendar'))->assertOk()
-            ->assertSeeInOrder(['<nav aria-label="共通メニュー">', '日常計算</a>', $href, '一般電卓</a>', '</nav>'], false);
         $this->get(route('tools.index'))->assertOk()->assertSee('18個のツール')
             ->assertSeeInOrder(['<h3>一般電卓</h3>', $href, '一般電卓を開く', '<h3>所有者用メニュー</h3>'], false);
     }

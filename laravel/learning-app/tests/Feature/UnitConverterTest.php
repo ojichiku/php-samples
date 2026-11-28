@@ -20,7 +20,7 @@ class UnitConverterTest extends TestCase
             ->assertSee('id="unit-inputs" disabled', false)
             ->assertSee('JavaScriptが必要')->assertSee('id="reference"', false);
         $this->get('/')->assertOk()->assertSee(route('unit.converter'))->assertSee('18個のツール');
-        $this->get('/calendar')->assertOk()->assertSee(route('unit.converter'));
+        $this->get('/calendar')->assertOk()->assertSee(route('tools.index'));
         $this->post('/unit-converter', ['value' => '12.34'])->assertStatus(405);
     }
 

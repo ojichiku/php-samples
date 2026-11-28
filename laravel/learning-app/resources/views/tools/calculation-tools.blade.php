@@ -6,7 +6,6 @@
 
     <div class="calculation-tools">
         <section class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">日常計算ツール</h1>
             <p class="lead">割合・割引・増減率・割り勘・単価比較を、必要な値だけで。</p>
         </section>

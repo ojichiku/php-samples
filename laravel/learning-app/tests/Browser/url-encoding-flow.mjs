@@ -1,4 +1,4 @@
-/** @file 一覧と共通メニューからURL変換を開き、入出力・画面幅・通信の有無を確認する。 */
+/** @file URL直接入力と一覧カードでURL変換を開き、入出力・画面幅・通信の有無を確認する。 */
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -30,10 +30,10 @@ try {
 
         assert.equal((await page.goto(new URL('/', base).href)).status(), 200);
         assert.equal(await page.locator('.tool-card.available').count(), 18);
-        await page.getByRole('navigation').getByRole('link', { name: 'URL変換', exact: true }).click();
+        assert.equal((await page.goto(new URL('/url-encoding', page.url()).href)).status(), 200);
         await page.waitForURL('**/url-encoding');
-        assert.equal(await page.locator('nav [aria-current=page]').innerText(), 'URL変換');
-        await page.getByRole('link', { name: '← ツール一覧' }).click();
+        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
+        await page.locator('.site-header a.brand').click();
         await page.getByRole('link', { name: 'URLを変換する' }).click();
         await page.waitForURL('**/url-encoding');
         await page.waitForLoadState('networkidle');

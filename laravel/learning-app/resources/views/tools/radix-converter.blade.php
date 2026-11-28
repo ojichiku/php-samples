@@ -6,7 +6,6 @@
 
     <div class="radix-converter">
         <header class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">基数変換</h1>
             <p class="lead">2〜36進数の整数を、別の基数に変換します。</p>
         </header>

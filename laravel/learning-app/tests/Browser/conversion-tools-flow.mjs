@@ -1,4 +1,4 @@
-/** @file 共通の入口から変換3画面を開き、結果・エラー・コピー・保存を確認する。 */
+/** @file 共通の入口から変換4画面を開き、結果・エラー・コピー・保存を確認する。 */
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -264,10 +264,10 @@ try {
         assert.equal(await page.locator('.tool-card.available').count(), 18);
         if (artifacts && width !== 320) await page.screenshot({ path: `${artifacts}/menu-${width}.png`, fullPage: true });
         for (const tool of tools) {
-            await page.getByRole('navigation').getByRole('link', { name: tool.menu, exact: true }).click();
+            assert.equal((await page.goto(new URL(tool.path, base).href)).status(), 200);
             await page.waitForURL(`**/${tool.path}`);
-            assert.equal(await page.locator('nav [aria-current=page]').innerText(), tool.menu);
-            await page.getByRole('link', { name: '← ツール一覧', exact: true }).click();
+            assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
+            await page.locator('.site-header a.brand').click();
             await page.getByRole('link', { name: tool.card, exact: true }).click();
             await page.waitForURL(`**/${tool.path}`);
             await page.waitForLoadState('networkidle');

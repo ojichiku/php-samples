@@ -6,7 +6,6 @@
 
     <div class="unix-time-converter">
         <header class="page-heading compact">
-            <x-tool-back-link />
             <h1 class="tool-title">Unix時刻変換</h1>
             <p class="lead">Unix時刻と、UTC・日本時間の日時を相互に変換します。</p>
         </header>

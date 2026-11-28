@@ -1,7 +1,6 @@
 {{-- ブラウザー生成画面。PHPから生成値を受け取らず、browser-password.jsが入力と結果を操作する。 --}}
 <x-layout title="パスワード生成（JavaScript版）" active="password-browser">
     <section class="page-heading compact">
-        <x-tool-back-link />
         <p class="eyebrow">JAVASCRIPT PASSWORD GENERATOR</p>
         <h1 class="tool-title">パスワード生成（JavaScript版）</h1>
         <p class="lead">8〜128文字のパスワードを、1回に1〜100件生成できます。</p>

@@ -18,7 +18,7 @@ try {
         await page.route('**/*', route => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort());
         assert.equal((await page.goto(new URL('/', url).href)).status(), 200);
         assert.equal(await page.locator('.tool-card.available').count(), 18);
-        await page.getByRole('navigation').getByRole('link', { name: '表をCSVに変換' }).click();
+        assert.equal((await page.goto(new URL('/excel-to-csv', page.url()).href)).status(), 200);
         await page.waitForURL('**/excel-to-csv');
         const file = page.locator('#excel-input');
         const fileLabel = page.locator('#excel-input-label');
@@ -31,7 +31,7 @@ try {
         assert.equal(await fileLabel.innerText(), 'ファイルを選ぶ');
         assert.equal(await fileName.innerText(), 'ファイルが選択されていません');
         assert(await nextStep.isHidden());
-        await page.getByRole('link', { name: '← ツール一覧' }).focus();
+        await page.locator('.site-header a.brand').focus();
         await page.keyboard.press('Tab');
         assert(await file.evaluate(input => document.activeElement === input));
         assert.equal(await file.evaluate(input => getComputedStyle(input.closest('label')).outlineStyle), 'solid');

@@ -1,7 +1,6 @@
 {{-- 旧ブラウザー生成の説明Blade。現在の説明Routeは入力画面へ転送するため通常は使用しない。 --}}
 <x-layout title="ブラウザー版パスワード生成の使い方" active="password-browser">
     <section class="page-heading">
-        <x-tool-back-link />
         <p class="eyebrow">BROWSER PASSWORD GENERATOR</p>
         <h1 class="tool-title">この端末で、<br>まとめて生成。</h1>
         <p class="lead">8〜128文字のパスワードを、1回に1〜100件生成できます。</p>

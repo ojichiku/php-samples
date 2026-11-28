@@ -23,6 +23,8 @@
 
 ソース・テスト・lockファイルと汎用の `.env.example` を含みます。実際の `.env`、DB、ログ、依存ライブラリ、ビルド済みファイルは含めません。PHPDoc・JSDocは [コメント記述規約](../CODING_RULES.md) を参照してください。
 
+ツール一覧の用途検索と検索語の復元は [tool-catalog.js](../resources/js/tool-catalog.js) が担当します。共通レイアウトはブランドとフッターから一覧へ案内し、[tool-guides.php](../config/tool-guides.php) に登録された公開記事を操作結果の後に表示します。従来の共通メニューは [変更前のBlade](https://github.com/ojichiku/php-samples/blob/a13c9ddc4b6124524bb5033247b5eead7873c276/laravel/learning-app/resources/views/components/layout.blade.php) で確認できます。
+
 ## PHPとJavaScriptのテスト
 
 [初回セットアップ](../README.md#初回セットアップ)後、`laravel/learning-app` で実行します。

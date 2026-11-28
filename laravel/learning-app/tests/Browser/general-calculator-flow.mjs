@@ -32,10 +32,10 @@ try {
 
         assert.equal((await page.goto(base.href)).status(), 200);
         assert.equal(await page.locator('.tool-card.available').count(), 18);
-        await page.getByRole('navigation').getByRole('link', {name: '一般電卓', exact: true}).click();
+        assert.equal((await page.goto(new URL('/general-calculator', page.url()).href)).status(), 200);
         await page.waitForURL('**/general-calculator');
-        assert.equal(await page.locator('nav [aria-current="page"]').textContent(), '一般電卓');
-        await page.getByRole('link', {name: '← ツール一覧', exact: true}).click();
+        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
+        await page.locator('.site-header a.brand').click();
         await page.getByRole('link', {name: /一般電卓を開く/}).click();
         await page.waitForURL('**/general-calculator');
         await page.locator('#calculator:not([inert])').waitFor();

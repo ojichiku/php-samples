@@ -20,7 +20,7 @@ class TimeToolsTest extends TestCase
             ->assertSee('id="time-inputs" disabled', false)
             ->assertSee('JavaScriptが必要')->assertSee('東京の日時で計算');
         $this->get('/')->assertOk()->assertSee(route('time.tools'))->assertSee('18個のツール');
-        $this->get('/calendar')->assertOk()->assertSee(route('time.tools'));
+        $this->get('/calendar')->assertOk()->assertSee(route('tools.index'));
         $this->post('/time-tools', ['seconds' => '10'])->assertStatus(405);
     }
 

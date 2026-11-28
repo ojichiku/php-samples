@@ -1,7 +1,6 @@
 {{-- CalendarController/YearCalendarの年・月週セル・日本時間の今日・収録状態を表示する。日付はサーバーで組み立てる。 --}}
 <x-layout title="年間カレンダー" active="calendar">
     <section class="page-heading compact calendar-heading">
-        <x-tool-back-link />
         <p class="eyebrow">一年を、ひと目で。</p>
         <h1 class="tool-title">年間カレンダー</h1>
         <p class="lead">祝日・六曜を、一年分まとめて確認できます。</p>
