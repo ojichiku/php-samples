@@ -1,0 +1,1 @@
+select p.id,p.name from (select id,name,active from products where active=1) p where (p.id in (select product_id from product_tags where tag_id=$1) or (p.id=1 and exists (select 1 from product_tags where product_id=p.id))) and p.active=1;

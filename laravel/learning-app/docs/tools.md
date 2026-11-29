@@ -42,6 +42,8 @@
 | Excel・ODSからCSVへ | `/excel-to-csv` | 各シートをCSVにしてZIP保存 |
 | JSONチェック・ファイル変換 | `/json-tools` | JSON構文・スキーマの確認、整形、CSV変換 |
 | YAMLチェック・JSON変換 | `/yaml-tools` | YAML構文の確認、整形、JSONとの相互変換 |
+| SQL整形・チェック | `/sql-tools` | 6方言の単体SQL、JOIN、非再帰WITHの整形・チェック |
+| DNS名前解決 | `/dns-lookup` | 正引き・逆引き、DNSレコードの一括・個別照会 |
 | URLエンコード・デコード | `/url-encoding` | UTF-8のURL部品とフォーム値の変換 |
 | 色コード変換 | `/color-code` | HEX・RGBと色見本の確認 |
 
@@ -67,6 +69,14 @@ CSV・TSVを選び、入力形式と文字コードを確認して「ファイ�
 ### YAMLチェック・JSON変換
 
 YAMLの構文チェック、コメントを保つ整形、YAMLとJSONの相互変換をブラウザー内で行います。YAML出力では半角スペース2個または4個を選べます。
+
+### SQL整形・チェック
+
+MariaDB、MySQL、Oracle Database、PostgreSQL、SQL Server、SQLiteから選択し、SQLを1文入力します。文頭にある非再帰のWITH句を含むSELECTを、CTEの定義と主SELECTに分けて整形できます。SQLはブラウザー内のWeb Workerで解析します。再帰CTE・更新系のWITH文・WITH文の値のパラメーター化は対象外です。実際のDBに接続せず、構文の対応範囲は画面から確認できます。[入力と期待結果](../tests/fixtures/sql-tools/README.md)
+
+### DNS名前解決
+
+ドメイン名からA・AAAAを照会し、公開IPv4・IPv6アドレスからPTRを調べられます。CNAME・MX・TXT・NS・SOAは一括または個別に照会できます。サーバーからGoogle Public DNSへ照会名と種別を送るため、実際の照会には外向きHTTPSが必要です。キャッシュは取得したレコードのTTL以内・最大60秒で、操作と照会回数、同時処理数を制限します。
 
 ### URLエンコード・デコード
 

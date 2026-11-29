@@ -1,0 +1,55 @@
+.dns-lookup {
+    max-width: 40rem;
+    margin-inline: auto;
+}
+
+.dns-lookup form {
+    display: grid;
+    gap: .6rem;
+}
+
+.dns-lookup label {
+    display: block;
+    font-weight: 700;
+}
+
+.dns-lookup input,
+.dns-lookup select {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #91a18d;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.dns-lookup input[aria-invalid="true"] {
+    border-color: #a03c2f;
+}
+
+.dns-lookup .field-help,
+.dns-lookup #dns-result-target {
+    margin: 0;
+}
+
+.dns-lookup .dns-result {
+    margin-block: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.dns-lookup .dns-record-group {
+    padding: .75rem 0;
+    border-top: 1px solid var(--line, #d7dce3);
+}
+
+.dns-lookup .dns-record-group h3,
+.dns-lookup .dns-record-group p {
+    margin-block: 0 .35rem;
+}
+
+.dns-lookup .dns-record-group p {
+    white-space: pre-wrap;
+    unicode-bidi: plaintext;
+}

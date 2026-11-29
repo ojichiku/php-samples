@@ -3,12 +3,13 @@
 namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
-/** アプリ起動時に共通設定を登録する。サーバー生成の回数制限もここで定義する。 */
+/** アプリ起動時に共通設定を登録する。サーバー生成とDNS照会の回数制限もここで定義する。 */
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -22,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * サーバー生成をIPごとに1分30回へ制限する定義を登録する。
+     * サーバー生成とDNS照会の1分あたりの回数制限を定義する。
      *
      * @return void 回数制限の定義を登録する。
      */
@@ -33,6 +34,19 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(30)->by($request->ip())->response(function (Request $request, array $headers): Response {
                 return response('生成の回数が多くなっています。しばらく待ってからやり直してください。', 429, $headers);
             });
+        });
+
+        RateLimiter::for('dns-lookup', function (Request $request): array {
+            $tooManyRequests = static fn (Request $request, array $headers): JsonResponse => response()->json(
+                ['message' => '照会回数の上限に達しました。しばらく待ってからやり直してください。'],
+                429,
+                $headers,
+            );
+
+            return [
+                Limit::perMinute(10)->by('ip:'.$request->ip())->response($tooManyRequests),
+                Limit::perMinute(60)->by('all')->response($tooManyRequests),
+            ];
         });
     }
 }

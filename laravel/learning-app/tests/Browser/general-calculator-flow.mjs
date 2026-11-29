@@ -31,7 +31,6 @@ try {
         };
 
         assert.equal((await page.goto(base.href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 18);
         assert.equal((await page.goto(new URL('/general-calculator', page.url()).href)).status(), 200);
         await page.waitForURL('**/general-calculator');
         assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);

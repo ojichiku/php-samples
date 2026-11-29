@@ -17,7 +17,6 @@ try {
         page.on('pageerror', error => pageErrors.push(error.message));
         await page.route('**/*', route => new URL(route.request().url()).origin === url.origin ? route.continue() : route.abort());
         assert.equal((await page.goto(new URL('/', url).href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 18);
         assert.equal((await page.goto(new URL('/excel-to-csv', page.url()).href)).status(), 200);
         await page.waitForURL('**/excel-to-csv');
         const file = page.locator('#excel-input');

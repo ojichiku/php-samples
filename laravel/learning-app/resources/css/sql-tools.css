@@ -1,0 +1,62 @@
+.sql-tools .sql-scope {
+    margin-block: 12px;
+}
+
+.sql-tools .sql-scope summary {
+    cursor: pointer;
+}
+
+.sql-tools .json-file-picker {
+    margin-top: 8px;
+}
+
+.sql-tools .sql-settings {
+    min-inline-size: 0;
+    margin: 16px 0 0;
+    padding: 0 12px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.sql-tools .sql-settings legend {
+    padding-inline: 4px;
+    font-weight: 700;
+}
+
+.sql-tools .sql-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr));
+    gap: 4px 8px;
+}
+
+.sql-tools .panel {
+    min-width: 0;
+}
+
+.sql-tools .json-table table {
+    border-collapse: collapse;
+}
+
+.sql-tools pre {
+    max-height: 24rem;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    font-family: ui-monospace, monospace;
+    tab-size: 4;
+}
+
+.sql-tools .sql-database-reference:not([hidden]) {
+    display: block;
+    width: fit-content;
+    text-decoration: underline;
+}
+
+.sql-tools label.sql-parameterize-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

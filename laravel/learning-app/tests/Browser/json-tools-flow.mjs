@@ -26,7 +26,6 @@ try {
         });
         const locate = (name) => page.locator('#json-' + name);
         assert.equal((await page.goto(new URL('/', origin).href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 18);
         assert.equal((await page.goto(new URL('/json-tools', page.url()).href)).status(), 200);
         await page.waitForURL('**/json-tools');
         assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);

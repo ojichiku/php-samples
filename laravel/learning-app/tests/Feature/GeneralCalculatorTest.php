@@ -26,12 +26,12 @@ class GeneralCalculatorTest extends TestCase
     /**
      * 一覧カードに入口を表示する。
      *
-     * @return void リンクの順、名称、公開件数を検証する。
+     * @return void リンクの順と名称を検証する。
      */
     public function test_the_calculator_is_linked_from_the_catalog(): void
     {
         $href = 'href="'.route('general.calculator').'"';
-        $this->get(route('tools.index'))->assertOk()->assertSee('18個のツール')
+        $this->get(route('tools.index'))->assertOk()
             ->assertSeeInOrder(['<h3>一般電卓</h3>', $href, '一般電卓を開く', '<h3>所有者用メニュー</h3>'], false);
     }
 

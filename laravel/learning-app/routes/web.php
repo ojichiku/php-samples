@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\DnsLookupController;
 use App\Http\Controllers\GreetingController;
 use App\Http\Controllers\PasswordGeneratorController;
 use App\Http\Middleware\BrowserPasswordPolicy;
@@ -17,11 +18,15 @@ Route::view('/tabular-data-converter', 'tools.tabular-data-converter')->name('ta
 Route::view('/excel-to-csv', 'tools.excel-to-csv')->name('excel.csv');
 Route::view('/json-tools', 'tools.json-tools')->name('json.tools');
 Route::view('/yaml-tools', 'tools.yaml-tools')->name('yaml.tools');
+Route::view('/sql-tools', 'tools.sql-tools')->name('sql.tools');
 Route::view('/url-encoding', 'tools.url-encoding')->name('url.encoding');
 Route::view('/radix-converter', 'tools.radix-converter')->name('radix.converter');
 Route::view('/character-encoding', 'tools.character-encoding')->name('character.encoding');
 Route::view('/color-code', 'tools.color-code')->name('color.code');
 Route::view('/unix-time-converter', 'tools.unix-time-converter')->name('unix.time.converter');
+Route::view('/dns-lookup', 'tools.dns-lookup')->name('dns.lookup');
+Route::post('/dns-lookup/query', DnsLookupController::class)
+    ->middleware('throttle:dns-lookup')->name('dns.query');
 Route::view('/time-tools', 'tools.time-tools')->name('time.tools');
 Route::view('/date-tools', 'tools.date-tools')->name('date.tools');
 Route::get('/calendar', CalendarController::class)->name('calendar');

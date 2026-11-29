@@ -21,6 +21,8 @@ class ToolNavigationTest extends TestCase
             ->assertSee('https://www.wanchiku.com/laravel-tool-index/')
             ->assertSee(route('password.form'))
             ->assertSee(route('calendar'))
+            ->assertSee(route('dns.lookup'))
+            ->assertSee('20個のツールが利用できます')
             ->assertDontSee('href="'.url('/login').'"', false);
     }
 
@@ -65,6 +67,7 @@ class ToolNavigationTest extends TestCase
             ->assertSee(route('excel.csv'))
             ->assertSee(route('json.tools'))
             ->assertSee(route('yaml.tools'))
+            ->assertSee(route('sql.tools'))
             ->assertSee(route('url.encoding'))
             ->assertSee(route('radix.converter'))
             ->assertSee(route('character.encoding'))
@@ -76,6 +79,7 @@ class ToolNavigationTest extends TestCase
             'excel.csv' => 'excel-input',
             'json.tools' => 'json-file',
             'yaml.tools' => 'yaml-file',
+            'sql.tools' => 'sql-file',
             'url.encoding' => 'url-input',
             'radix.converter' => 'radix-integer',
             'character.encoding' => 'encoding-file',

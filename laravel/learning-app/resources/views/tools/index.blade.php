@@ -26,7 +26,7 @@
         <div class="section-heading">
             <h2 id="tools-heading">ツールを選ぶ</h2>
             <div class="catalog-results">
-                <span class="muted" id="catalog-count" role="status" aria-atomic="true">18個のツールが利用できます</span>
+                <span class="muted" id="catalog-count" role="status" aria-atomic="true">20個のツールが利用できます</span>
                 <button class="button secondary" id="catalog-reset" type="button" hidden>絞り込みを解除</button>
             </div>
         </div>
@@ -110,6 +110,12 @@
                 <p>式を入力して四則演算や関数を計算し、過去の式を呼び戻して編集できます。</p>
                 <a class="button" href="{{ route('general.calculator') }}">一般電卓を開く <span aria-hidden="true">→</span></a>
             </article>
+            <article class="tool-card available" data-purpose="data-web" data-menu="SQLチェック" data-keywords="SQL整形|WHERE">
+                <div class="card-top"><span class="tool-icon" aria-hidden="true">SQL</span><span class="badge">利用できます</span></div>
+                <h3>SQL整形・チェック</h3>
+                <p>使うデータベースを選んで、SQLを整形・チェックし、WHERE句の比較値を取り出します。</p>
+                <a class="button" href="{{ route('sql.tools') }}">SQLをチェックする <span aria-hidden="true">→</span></a>
+            </article>
             <article class="tool-card available" data-purpose="data-web" data-menu="URL変換">
                 <div class="card-top"><span class="tool-icon" aria-hidden="true">%</span><span class="badge">利用できます</span></div>
                 <h3>URLエンコード・デコード</h3>
@@ -139,6 +145,12 @@
                 <h3>Unix時刻変換</h3>
                 <p>Unix時刻の秒・ミリ秒と、UTC・日本時間の日時を相互に変換します。</p>
                 <a class="button" href="{{ route('unix.time.converter') }}">Unix時刻を変換する <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="tool-card available" data-purpose="data-web" data-menu="DNS名前解決" data-keywords="DNS|正引き|逆引き|DNSレコード|A|AAAA|PTR|CNAME|MX|TXT|NS|SOA">
+                <div class="card-top"><span class="tool-icon" aria-hidden="true">DNS</span><span class="badge">利用できます</span></div>
+                <h3>DNS名前解決</h3>
+                <p>ドメイン名のIPアドレスやDNSレコード、IPアドレスの名前を確認します。</p>
+                <a class="button" href="{{ route('dns.lookup') }}">DNS名前解決を開く <span aria-hidden="true">→</span></a>
             </article>
             <article class="tool-card upcoming">
                 <div class="card-top"><span class="tool-icon" aria-hidden="true">◎</span><span class="badge neutral">準備中</span></div>

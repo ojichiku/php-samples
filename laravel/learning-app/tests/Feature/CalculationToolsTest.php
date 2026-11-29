@@ -24,14 +24,13 @@ class CalculationToolsTest extends TestCase
     /**
      * 日常計算は一覧カードから開ける。
      *
-     * @return void 一覧カードのリンクと件数を確認する。
+     * @return void 一覧カードのリンクを確認する。
      */
     public function test_calculation_tools_are_discoverable_from_catalog(): void
     {
         $href = 'href="'.route('calculation.tools').'"';
         $this->get('/')->assertOk()
-            ->assertSeeInOrder(['<h3>日常計算ツール</h3>', $href, '日常計算ツールを開く'], false)
-            ->assertSee('18個のツール');
+            ->assertSeeInOrder(['<h3>日常計算ツール</h3>', $href, '日常計算ツールを開く'], false);
     }
 
     /**

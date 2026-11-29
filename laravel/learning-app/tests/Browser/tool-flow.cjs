@@ -95,14 +95,14 @@ async function noOverflow(page) {
         const choice = page.locator('#catalog-purpose');
         const search = page.locator('#catalog-name');
         const cards = page.locator('.tool-grid .available:visible');
-        assert.equal(await cards.count(), 18);
+        assert.equal(await cards.count(), 20);
         assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 1);
         await search.fill('コード');
-        assert.equal(await cards.count(), 3);
+        assert.equal(await cards.count(), 4);
         await choice.selectOption('data-web');
-        assert.equal(await cards.count(), 2);
+        assert.equal(await cards.count(), 3);
         await page.getByRole('button', { name: '絞り込みを解除' }).click();
-        assert.equal(await cards.count(), 18);
+        assert.equal(await cards.count(), 20);
         await choice.selectOption('date-time');
         await search.fill('ＵＴＣ');
         assert.equal(await cards.count(), 1);

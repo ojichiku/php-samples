@@ -1,0 +1,1 @@
+with paid_orders (customer_id, total) as (select customer_id,total from orders where status='paid'), customer_totals as (select customer_id,sum(total) as total from paid_orders group by customer_id) select c.name,t.total from customer_totals t join customers c on c.id=t.customer_id order by t.total desc;

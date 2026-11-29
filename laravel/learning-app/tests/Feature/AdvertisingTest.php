@@ -42,11 +42,13 @@ class AdvertisingTest extends TestCase
             '/excel-to-csv' => 2,
             '/json-tools' => 2,
             '/yaml-tools' => 2,
+            '/sql-tools' => 2,
             '/url-encoding' => 2,
             '/radix-converter' => 2,
             '/character-encoding' => 2,
             '/color-code' => 2,
             '/unix-time-converter' => 2,
+            '/dns-lookup' => 2,
             '/text-tools' => 2,
         ];
         foreach ($expectedSlots as $path => $count) {
@@ -74,6 +76,8 @@ class AdvertisingTest extends TestCase
     {
         $this->enableAds('local');
         $this->get('/')->assertOk()->assertSee('広告の配置確認用スペース')->assertDontSee('adsbygoogle');
+        $dns = $this->get('/dns-lookup')->assertOk()->assertDontSee('adsbygoogle')->getContent();
+        $this->assertSame(2, substr_count($dns, '広告の配置確認用スペース'));
         $this->get('/password-generator-browser')->assertOk()->assertSee('ad-preview')->assertDontSee('adsbygoogle');
         $this->get('/password-generator/generate')->assertOk()->assertSee('ad-preview')->assertDontSee('adsbygoogle');
     }

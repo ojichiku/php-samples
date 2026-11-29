@@ -76,6 +76,7 @@ TEST_BASE_URL=http://127.0.0.1:8000 npm run test:browser
 | 単位換算、日常計算、一般電卓 | `test:browser:unit-converter`、`test:browser:calculation-tools`、`test:browser:general-calculator` |
 | 表データ、Excel・ODSからCSV | `test:browser:tabular-data-converter`、`test:browser:excel-to-csv` |
 | JSON、YAML | `test:browser:json-tools`、`test:browser:yaml-tools` |
+| SQL整形・チェック、DNS名前解決 | `test:browser:sql-tools`、`test:browser:dns-lookup` |
 | URLエンコード・デコード | `test:browser:url-encoding` |
 | 基数、文字コード・改行、色コード、Unix時刻 | `test:browser:conversion-tools` |
 
@@ -89,6 +90,7 @@ TEST_BASE_URL=http://127.0.0.1:8000 npm run test:browser
 | Excel・ODSからCSV | [正常・未計算数式・破損ファイルと比較用CSV](../tests/fixtures/excel-to-csv/確認手順.txt) |
 | JSON | [日本語・JSONL・スキーマなどの確認手順](../tests/fixtures/json-tools/確認手順.txt) |
 | YAML | [整形、相互変換、構文・文字コード・精度エラーの確認手順](../tests/fixtures/yaml-tools/確認手順.txt) |
+| SQL整形・チェック | [手動テストと期待出力](../tests/fixtures/sql-tools/README.md) |
 | URLエンコード・デコード | [手動テスト](../tests/fixtures/url-encoding/README.md) |
 | 基数変換 | [手動テスト](../tests/fixtures/radix-converter/README.md) |
 | 文字コード・改行変換 | [データと確認手順](../tests/fixtures/character-encoding/README.md) |

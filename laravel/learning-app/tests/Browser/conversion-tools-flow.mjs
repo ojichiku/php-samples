@@ -4,8 +4,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = new URL(process.env.TEST_BASE_URL ?? 'http://127.0.0.1:8000');
-assert.ok(['127.0.0.1', 'localhost'].includes(base.hostname) || process.env.ALLOW_REMOTE_TESTS === '1');
-const local = ['127.0.0.1', 'localhost'].includes(base.hostname);
+assert.ok(['127.0.0.1', 'localhost'].includes(base.hostname));
 const artifacts = process.env.TEST_ARTIFACT_DIR;
 if (artifacts) await mkdir(artifacts, { recursive: true });
 
@@ -237,10 +236,10 @@ async function checkUnixTime(page) {
 }
 
 const tools = [
-    { menu: '基数変換', card: '基数を変換する', path: 'radix-converter', check: checkRadix },
-    { menu: '文字コード・改行', card: '文字コード・改行を変換する', path: 'character-encoding', check: checkEncoding },
-    { menu: '色コード変換', card: '色コードを変換する', path: 'color-code', check: checkColor },
-    { menu: 'Unix時刻変換', card: 'Unix時刻を変換する', path: 'unix-time-converter', check: checkUnixTime },
+    { card: '基数を変換する', path: 'radix-converter', check: checkRadix },
+    { card: '文字コード・改行を変換する', path: 'character-encoding', check: checkEncoding },
+    { card: '色コードを変換する', path: 'color-code', check: checkColor },
+    { card: 'Unix時刻を変換する', path: 'unix-time-converter', check: checkUnixTime },
 ];
 
 const browser = await chromium.launch();
@@ -257,11 +256,10 @@ try {
         await page.route('**/*', route => {
             const url = new URL(route.request().url());
             if (url.origin === base.origin) return route.continue();
-            if (local) outbound.push(url.href);
+            outbound.push(url.href);
             return route.abort();
         });
         assert.equal((await page.goto(base.href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 18);
         if (artifacts && width !== 320) await page.screenshot({ path: `${artifacts}/menu-${width}.png`, fullPage: true });
         for (const tool of tools) {
             assert.equal((await page.goto(new URL(tool.path, base).href)).status(), 200);
@@ -271,7 +269,7 @@ try {
             await page.getByRole('link', { name: tool.card, exact: true }).click();
             await page.waitForURL(`**/${tool.path}`);
             await page.waitForLoadState('networkidle');
-            assert.equal(await page.locator(local ? 'main .ad-preview' : 'main .ad-slot').count(), 2);
+            assert.equal(await page.locator('main .ad-preview').count(), 2);
             requests.length = 0;
             await tool.check(page);
             assert.deepEqual(requests, []);

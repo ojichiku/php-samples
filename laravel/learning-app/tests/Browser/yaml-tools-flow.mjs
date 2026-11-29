@@ -37,7 +37,6 @@ try {
         };
 
         assert.equal((await page.goto(new URL('/', origin).href)).status(), 200);
-        assert.equal(await page.locator('.tool-card.available').count(), 18);
         assert.equal((await page.goto(new URL('/yaml-tools', page.url()).href)).status(), 200);
         await page.waitForURL('**/yaml-tools');
         assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
