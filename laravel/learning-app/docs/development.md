@@ -23,7 +23,7 @@
 
 ソース・テスト・lockファイルと汎用の `.env.example` を含みます。実際の `.env`、DB、ログ、依存ライブラリ、ビルド済みファイルは含めません。PHPDoc・JSDocは [コメント記述規約](../CODING_RULES.md) を参照してください。
 
-ツール一覧の用途検索と検索語の復元は [tool-catalog.js](../resources/js/tool-catalog.js) が担当します。共通レイアウトはブランドとフッターから一覧へ案内し、[tool-guides.php](../config/tool-guides.php) に登録された公開記事を操作結果の後に表示します。従来の共通メニューは [変更前のBlade](https://github.com/ojichiku/php-samples/blob/a13c9ddc4b6124524bb5033247b5eead7873c276/laravel/learning-app/resources/views/components/layout.blade.php) で確認できます。
+ツール一覧の用途検索と検索語の復元は [tool-catalog.js](../resources/js/tool-catalog.js) が担当します。個別のツールから一覧に戻るには、[共通レイアウト](../resources/views/components/layout.blade.php) のヘッダーかフッターのリンクを使います。
 
 ## PHPとJavaScriptのテスト
 
@@ -69,7 +69,7 @@ TEST_BASE_URL=http://127.0.0.1:8000 npm run test:browser
 
 | 確認対象 | スクリプト |
 | --- | --- |
-| 基礎サンプル、一覧と共通メニュー | `test:browser:learning`、`test:browser:tools` |
+| 基礎サンプル、一覧の検索と画面移動 | `test:browser:learning`、`test:browser:tools` |
 | ブラウザー版パスワード生成 | `test:browser:password-browser` |
 | テキスト便利ツール集 | `test:browser:text-tools` |
 | 年間カレンダー、日付・元号、時間 | `test:browser:calendar`、`test:browser:date-tools`、`test:browser:time-tools` |

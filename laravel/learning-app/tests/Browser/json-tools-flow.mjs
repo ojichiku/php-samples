@@ -28,8 +28,8 @@ try {
         assert.equal((await page.goto(new URL('/', origin).href)).status(), 200);
         assert.equal((await page.goto(new URL('/json-tools', page.url()).href)).status(), 200);
         await page.waitForURL('**/json-tools');
-        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
-        await page.locator('.site-header a.brand').click();
+        assert.equal(await page.locator('.site-header a[aria-current=page]').count(), 0);
+        await page.locator('.site-header a').click();
         await page.locator('.tool-card').getByRole('link', { name: 'JSONをチェックする' }).click();
         await page.waitForURL('**/json-tools');
         assert(await locate('run').isDisabled());

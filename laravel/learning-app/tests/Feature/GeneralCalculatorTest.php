@@ -24,7 +24,7 @@ class GeneralCalculatorTest extends TestCase
     }
 
     /**
-     * 一覧カードに入口を表示する。
+     * 一覧に入口を表示する。
      *
      * @return void リンクの順と名称を検証する。
      */
@@ -32,7 +32,7 @@ class GeneralCalculatorTest extends TestCase
     {
         $href = 'href="'.route('general.calculator').'"';
         $this->get(route('tools.index'))->assertOk()
-            ->assertSeeInOrder(['<h3>一般電卓</h3>', $href, '一般電卓を開く', '<h3>所有者用メニュー</h3>'], false);
+            ->assertSeeInOrder(['<h3>一般電卓</h3>', $href, '一般電卓を開く'], false);
     }
 
     /**

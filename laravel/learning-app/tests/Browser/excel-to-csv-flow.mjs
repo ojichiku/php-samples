@@ -30,7 +30,7 @@ try {
         assert.equal(await fileLabel.innerText(), 'ファイルを選ぶ');
         assert.equal(await fileName.innerText(), 'ファイルが選択されていません');
         assert(await nextStep.isHidden());
-        await page.locator('.site-header a.brand').focus();
+        await page.locator('.site-header a').focus();
         await page.keyboard.press('Tab');
         assert(await file.evaluate(input => document.activeElement === input));
         assert.equal(await file.evaluate(input => getComputedStyle(input.closest('label')).outlineStyle), 'solid');

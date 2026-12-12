@@ -15,10 +15,12 @@ class ToolNavigationTest extends TestCase
     public function test_menu_links_to_available_tools_and_keeps_owner_menu_unlinked(): void
     {
         $this->get(route('tools.index'))->assertOk()
-            ->assertSee('<h1>サンプルツール集</h1>', false)
-            ->assertSeeInOrder(['class="brand"', 'aria-current="page"', '>サンプルツール集</span>'], false)
+            ->assertSee('<h1>ツール一覧</h1>', false)
+            ->assertSeeInOrder(['href="'.route('tools.index').'"', 'aria-current="page"', '>サンプルツール集</a>'], false)
             ->assertDontSee('ツール一覧に戻る')
-            ->assertSee('https://www.wanchiku.com/laravel-tool-index/')
+            ->assertSee('MIT License')
+            ->assertDontSee('所有者用メニュー')
+            ->assertDontSee('ブログ')
             ->assertSee(route('password.form'))
             ->assertSee(route('calendar'))
             ->assertSee(route('dns.lookup'))
@@ -90,6 +92,8 @@ class ToolNavigationTest extends TestCase
             $url = route($name);
             $this->get($url)->assertOk()
                 ->assertSeeInOrder(['<nav class="footer-links"', '>ツール一覧に戻る</a>', '</nav>'], false)
+                ->assertSee('MIT License')
+                ->assertDontSee('ブログ')
                 ->assertSee('id="'.$inputId.'"', false);
             $this->post($url)->assertMethodNotAllowed();
         }

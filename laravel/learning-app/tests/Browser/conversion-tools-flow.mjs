@@ -264,8 +264,8 @@ try {
         for (const tool of tools) {
             assert.equal((await page.goto(new URL(tool.path, base).href)).status(), 200);
             await page.waitForURL(`**/${tool.path}`);
-            assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
-            await page.locator('.site-header a.brand').click();
+            assert.equal(await page.locator('.site-header a[aria-current=page]').count(), 0);
+            await page.locator('.site-header a').click();
             await page.getByRole('link', { name: tool.card, exact: true }).click();
             await page.waitForURL(`**/${tool.path}`);
             await page.waitForLoadState('networkidle');

@@ -31,8 +31,8 @@ try {
         assert.equal((await page.goto(new URL('/', base).href)).status(), 200);
         assert.equal((await page.goto(new URL('/url-encoding', page.url()).href)).status(), 200);
         await page.waitForURL('**/url-encoding');
-        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 0);
-        await page.locator('.site-header a.brand').click();
+        assert.equal(await page.locator('.site-header a[aria-current=page]').count(), 0);
+        await page.locator('.site-header a').click();
         await page.getByRole('link', { name: 'URLを変換する' }).click();
         await page.waitForURL('**/url-encoding');
         await page.waitForLoadState('networkidle');
@@ -42,8 +42,8 @@ try {
         assert.equal(await get('format').inputValue(), 'component');
         for (const button of ['encode', 'decode', 'copy']) assert(await get(button).isDisabled());
         assert.equal(await get('input').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
-        assert.equal(await get('result').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(238, 246, 255)');
-        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(233, 239, 245)');
+        assert.equal(await get('result').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(245, 246, 248)');
+        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(232, 235, 239)');
         const positions = await Promise.all(['format', 'input', 'encode', 'result', 'copy'].map(name => get(name).boundingBox()));
         assert(positions.every((rect, index) => index === 0 || positions[index - 1].y < rect.y));
         const encode = positions[2];
@@ -74,8 +74,8 @@ try {
         assert.equal(await get('result').textContent(), '<em>猫</em>');
         assert.equal(await get('result').locator('em').count(), 0);
         // コピー可能になった後も、主操作と補助操作を色で区別する。
-        assert.equal(await get('encode').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 117, 200)');
-        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).color), 'rgb(0, 59, 130)');
+        assert.equal(await get('encode').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(22, 92, 168)');
+        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).color), 'rgb(30, 65, 105)');
         await get('copy').click();
         await get('status').getByText('コピーしました。').waitFor();
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '<em>猫</em>');

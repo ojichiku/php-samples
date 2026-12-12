@@ -36,14 +36,14 @@ async function noOverflow(page) {
             await noOverflow(page);
             // 個別CSSが共通配色を上書きしていないか、最終的な描画色で確認する。
             assert.equal(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
-            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).color), 'rgb(0, 59, 130)');
-            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el, '::after').backgroundColor), 'rgb(255, 156, 35)');
-            assert.equal(await page.locator('.tool-card .button').first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 117, 200)');
+            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).color), 'rgb(36, 41, 47)');
+            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el, '::after').content), 'none');
+            assert.equal(await page.locator('.tool-card a').first().evaluate(el => getComputedStyle(el).color), 'rgb(22, 92, 168)');
             if (width === 768) {
-                await page.locator('.tool-card').filter({has: page.getByRole('heading', {name: 'パスワード生成', exact: true})}).getByRole('link', {name: '開く', exact: true}).focus();
+                await page.locator('.tool-card').filter({has: page.getByRole('heading', {name: 'パスワード生成', exact: true})}).getByRole('link', {name: 'サーバーで生成する', exact: true}).focus();
                 await page.keyboard.press('Enter');
             } else {
-                await page.locator('.tool-card').filter({has: page.getByRole('heading', {name: 'パスワード生成', exact: true})}).getByRole('link', {name: '開く', exact: true}).click();
+                await page.locator('.tool-card').filter({has: page.getByRole('heading', {name: 'パスワード生成', exact: true})}).getByRole('link', {name: 'サーバーで生成する', exact: true}).click();
             }
             await page.waitForURL('**/password-generator/generate');
             await noOverflow(page);
@@ -101,7 +101,7 @@ async function noOverflow(page) {
         const search = page.locator('#catalog-name');
         const cards = page.locator('.tool-grid .available:visible');
         assert.equal(await cards.count(), 20);
-        assert.equal(await page.locator('.site-header a.brand[aria-current=page]').count(), 1);
+        assert.equal(await page.locator('.site-header a[aria-current=page]').count(), 1);
         await search.fill('コード');
         assert.equal(await cards.count(), 4);
         await choice.selectOption('data-web');
@@ -114,8 +114,8 @@ async function noOverflow(page) {
         await page.getByRole('link', { name: 'Unix時刻を変換する' }).click();
         await page.waitForURL('**/unix-time-converter');
         assert.equal(await page.locator('.tool-guide a').count(), 0);
-        assert.equal(await page.locator('.footer-links a').count(), 2);
-        await page.locator('.site-header a.brand').click();
+        assert.equal(await page.locator('.footer-links a').count(), 1);
+        await page.locator('.site-header a').click();
         await search.waitFor();
         assert.equal(await search.inputValue(), 'ＵＴＣ');
         assert.equal(await choice.inputValue(), 'date-time');
@@ -124,8 +124,10 @@ async function noOverflow(page) {
         assert.equal(await cards.count(), 1);
         await page.getByRole('link', { name: '時間ツールを開く' }).click();
         await page.waitForURL('**/time-tools');
-        assert.equal(await page.locator('.tool-guide a').getAttribute('href'), 'https://www.wanchiku.com/laravel-time-tools/');
-        assert.equal(await page.locator('.footer-links a').last().getAttribute('href'), 'https://www.wanchiku.com/laravel-tool-index/');
+        assert.equal(await page.locator('.tool-guide').count(), 0);
+        assert.equal(await page.locator('.footer-links a').count(), 1);
+        assert.equal(await page.locator('.footer-links a').evaluate(link => link.href), new URL('/', base).href);
+        assert.ok(await page.getByText('MIT License', { exact: true }).isVisible());
         await page.getByRole('link', { name: 'ツール一覧に戻る', exact: true }).click();
         assert.equal(await search.inputValue(), 'タイマー');
         await search.fill('該当しない語');
