@@ -15,7 +15,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{ $head ?? '' }}
 </head>
-<body>
+<body class="tool-site">
     <a class="skip-link" href="#main">本文へ移動</a>
     <header class="site-header">
         <div class="shell header-inner">

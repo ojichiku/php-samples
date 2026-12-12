@@ -44,7 +44,7 @@
     overflow: auto;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: white;
+    background: var(--pale);
     font-family: ui-monospace, monospace;
     tab-size: 4;
 }

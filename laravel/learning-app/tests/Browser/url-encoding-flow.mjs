@@ -41,6 +41,9 @@ try {
         const get = name => page.locator('#url-' + name);
         assert.equal(await get('format').inputValue(), 'component');
         for (const button of ['encode', 'decode', 'copy']) assert(await get(button).isDisabled());
+        assert.equal(await get('input').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+        assert.equal(await get('result').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(238, 246, 255)');
+        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(233, 239, 245)');
         const positions = await Promise.all(['format', 'input', 'encode', 'result', 'copy'].map(name => get(name).boundingBox()));
         assert(positions.every((rect, index) => index === 0 || positions[index - 1].y < rect.y));
         const encode = positions[2];
@@ -70,6 +73,9 @@ try {
         await get('decode').click();
         assert.equal(await get('result').textContent(), '<em>猫</em>');
         assert.equal(await get('result').locator('em').count(), 0);
+        // コピー可能になった後も、主操作と補助操作を色で区別する。
+        assert.equal(await get('encode').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 117, 200)');
+        assert.equal(await get('copy').evaluate(el => getComputedStyle(el).color), 'rgb(0, 59, 130)');
         await get('copy').click();
         await get('status').getByText('コピーしました。').waitFor();
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '<em>猫</em>');

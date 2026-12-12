@@ -3,7 +3,7 @@
 .tabular-data-converter {
     max-width: 880px;
     margin: 32px auto;
-    color: #192c2a;
+    color: var(--ink);
 
     h2, p {
         margin: 0 0 12px;
@@ -15,14 +15,14 @@
 
     section {
         background: white;
-        border: 1px solid #cad8d4;
+        border: 1px solid var(--line);
         border-radius: 14px;
         padding: clamp(16px, 4vw, 26px);
         margin: 16px 0;
     }
 
     small, .secondary {
-        color: #46625c;
+        color: var(--muted);
     }
 
     label {
@@ -52,7 +52,7 @@
         display: block;
         width: 100%;
         margin-top: 4px;
-        border: 1px solid #75928a;
+        border: 1px solid var(--field-border);
         background: white;
         color: inherit;
         padding: 6px 12px;
@@ -61,15 +61,18 @@
     button {
         padding: 8px 18px;
         border: 1px solid transparent;
-        background: #146054;
+        background: var(--accent);
         color: white;
         font-weight: 650;
         cursor: pointer;
     }
 
+    button#check:enabled:hover { background: var(--navy); }
+    button#output:enabled:hover { background: var(--pale); }
+
     button:disabled {
-        background: #dce5e2;
-        color: #49615a;
+        background: var(--inactive);
+        color: var(--muted);
         cursor: default;
     }
 
@@ -82,18 +85,18 @@
 
     button#output:enabled {
         background: white;
-        border-color: #146054;
-        color: #146054;
+        border-color: var(--accent);
+        color: var(--navy);
     }
 
     :focus-visible {
-        outline: 3px solid #225aaa;
+        outline: 3px solid var(--focus);
         outline-offset: 2px;
     }
 
     .table-wrap {
         overflow: auto;
-        border: 1px solid #cad8d4;
+        border: 1px solid var(--line);
         border-radius: 8px;
     }
 
@@ -106,11 +109,11 @@
 
     th, td {
         padding: 8px 12px;
-        border-bottom: 1px solid #e2eae7;
+        border-bottom: 1px solid var(--line);
     }
 
     th {
-        background: #eaf3ef;
+        background: var(--pale);
     }
 
     ul {
@@ -122,7 +125,7 @@
     }
 
     .notice {
-        background: #f3f6f5;
+        background: var(--pale);
         padding: 10px 12px;
         border-radius: 8px;
     }

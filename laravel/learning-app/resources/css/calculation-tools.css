@@ -1,19 +1,14 @@
 .calculation-tools {
-    --calculation-ink: #203b40;
-    --calculation-muted: #556b70;
-    --calculation-teal: #146b60;
-    --calculation-line: #cdded8;
-
     max-width: 760px;
     margin-inline: auto;
-    color: var(--calculation-ink);
+    color: var(--ink);
 
     h2 {
         font-size: 21px;
         margin: 0 0 12px;
     }
     .lead {
-        color: var(--calculation-muted);
+        color: var(--muted);
         margin: 0 0 18px;
     }
     .tabs {
@@ -28,7 +23,7 @@
     }
     button {
         min-height: 46px;
-        border: 1px solid #a4bbb1;
+        border: 1px solid var(--field-border);
         border-radius: 6px;
         background: white;
         padding: 8px 12px;
@@ -39,21 +34,21 @@
         padding: 8px 3px;
     }
     .tabs button[aria-selected=true] {
-        color: var(--calculation-teal);
-        background: #e0f0e9;
-        border-color: var(--calculation-teal);
-        box-shadow: inset 0 -3px var(--calculation-teal);
+        color: var(--navy);
+        background: var(--pale);
+        border-color: var(--accent);
+        box-shadow: inset 0 -3px var(--accent);
     }
     button:hover {
         filter: brightness(.97);
     }
     button:focus-visible,input:focus-visible,select:focus-visible {
-        outline: 3px solid #db9500;
+        outline: 3px solid var(--focus);
         outline-offset: 3px;
     }
     .card {
         background: white;
-        border: 1px solid var(--calculation-line);
+        border: 1px solid var(--line);
         border-radius: 10px;
         padding: 22px;
     }
@@ -79,7 +74,7 @@
         min-height: 48px;
         padding: 8px 10px;
         margin-top: 5px;
-        border: 1px solid #a4bbb1;
+        border: 1px solid var(--field-border);
         border-radius: 5px;
         background: white;
         font-size: 18px;
@@ -97,7 +92,7 @@
         min-width: 0;
     }
     .hint {
-        color: var(--calculation-muted);
+        color: var(--muted);
         font-size: 13px;
         margin: 8px 0;
     }
@@ -114,17 +109,18 @@
     }
     .primary {
         color: white;
-        background: var(--calculation-teal);
-        border-color: var(--calculation-teal);
+        background: var(--accent);
+        border-color: var(--accent);
         min-width: 180px;
         margin-top: 10px;
         font-weight: 650;
     }
+    .primary:hover:not(:disabled) { background: var(--navy); }
     .result {
         margin-top: 20px;
         padding: 16px 18px;
-        background: #edf6f0;
-        border: 1px solid #c4ded0;
+        background: var(--pale);
+        border: 1px solid var(--line);
         border-radius: 7px;
         overflow-wrap: anywhere;
     }
@@ -139,12 +135,12 @@
     }
     .result .formula {
         font-size: 13px;
-        color: var(--calculation-muted);
+        color: var(--muted);
         margin-top: 12px;
     }
     .footnote {
         font-size: 12px;
-        color: var(--calculation-muted);
+        color: var(--muted);
         margin: 10px 0;
     }
     [hidden] {
@@ -152,7 +148,7 @@
     }
 
     .product {
-        border:  1px solid var(--calculation-line);
+        border:  1px solid var(--line);
         border-radius:  7px;
         padding:  12px;
     }

@@ -67,6 +67,8 @@ const {chromium} = require('playwright');
             await page.goto(`${origin}/calendar?year=2026`);
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
             await page.locator('.holiday-list').getByRole('link', {name: '9月22日', exact: true}).click();
+            // 移動前の年表示にも同じ日付があるので、9月への遷移完了後に表示を判定する。
+            await page.waitForURL('**/calendar?year=2026&month=9#day-2026-09-22');
             assert.equal(await page.locator('[data-date="2026-09-22"]').isVisible(), true);
             assert.equal(new URL(page.url()).hash, '#day-2026-09-22');
             assert.deepEqual(errors, []);

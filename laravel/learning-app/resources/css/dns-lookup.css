@@ -19,7 +19,7 @@
     width: 100%;
     min-height: 44px;
     padding: 8px 12px;
-    border: 1px solid #91a18d;
+    border: 1px solid var(--field-border);
     border-radius: 8px;
     background: white;
     font: inherit;
@@ -41,7 +41,7 @@
 
 .dns-lookup .dns-record-group {
     padding: .75rem 0;
-    border-top: 1px solid var(--line, #d7dce3);
+    border-top: 1px solid var(--line);
 }
 
 .dns-lookup .dns-record-group h3,

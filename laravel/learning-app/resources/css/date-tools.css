@@ -1,11 +1,11 @@
-#date-tools { --ink:#243c36; --green:#226a56; --line:#d4dfd8; --muted:#596b64; display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;font-size:16px;line-height:1.65; }
+#date-tools { display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;font-size:16px;line-height:1.65; }
 .date-tool-privacy {font-size:14px;color:var(--muted);margin-top:16px;max-width:850px;}
 #date-tools [hidden]{display:none!important}
 #date-tools fieldset {border:0;margin:0;padding:0;min-width:0;}
 #date-tools button,#date-tools input,#date-tools select,#date-tools textarea {font:inherit;color:inherit;}
-#date-tools button {min-height:44px;padding:8px 16px;border:1px solid #a8bbb0;border-radius:9px;background:white;cursor:pointer;}
-#date-tools button:hover {border-color:var(--green)}
-#date-tools input,#date-tools select,#date-tools textarea {min-width:0;max-width:100%;width:100%;min-height:46px;padding:8px 10px;border:1px solid #94a89b;border-radius:7px;background:white;}
+#date-tools button {min-height:44px;padding:8px 16px;border:1px solid var(--field-border);border-radius:9px;background:white;cursor:pointer;}
+#date-tools button:hover {border-color:var(--accent)}
+#date-tools input,#date-tools select,#date-tools textarea {min-width:0;max-width:100%;width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--field-border);border-radius:7px;background:white;}
 #date-tools input[type=checkbox] {width:20px;min-height:20px;flex-shrink:0;appearance:auto;}
 #date-tools input[type=date] {appearance:none;}
 #date-tools label {display:block;font-weight:650;margin-bottom:7px;}
@@ -15,7 +15,10 @@
 #date-tools .note {margin:16px 0 0;}
 #date-tools nav {display:grid;gap:8px;}
 #date-tools nav button {text-align:left;font-weight:650;}
-#date-tools button[aria-pressed=true],#date-tools button.primary {background:var(--green);color:white;border-color:var(--green);}
+#date-tools button[aria-pressed=true],#date-tools button.primary {background:var(--accent);color:white;border-color:var(--accent);}
+#date-tools button.primary:hover:not(:disabled) {background:var(--navy);border-color:var(--navy)}
+#date-tools button[data-copy] {border-color:var(--accent);color:var(--navy);}
+#date-tools button[data-copy]:hover {background:var(--pale);}
 #date-tools section {background:white;border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0;}
 #date-tools h2 {font-size:22px;margin:0 0 6px;}
 #date-tools h3 {font-size:17px;margin:0 0 12px;}
@@ -27,7 +30,7 @@
 #date-tools .row>* {min-width:0;flex:1;}
 #date-tools .actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
 #date-tools .check {display:flex;gap:8px;align-items:center;font-weight:400;}
-#date-tools .output {border:1px solid var(--line);border-radius:10px;background:#f4f8f4;padding:18px;min-height:180px;}
+#date-tools .output {border:1px solid var(--line);border-radius:10px;background:var(--pale);padding:18px;min-height:180px;}
 #date-tools .result {white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;margin:0 0 16px;line-height:1.9;}
 #date-tools .error {color:#9a2d25;}
 #date-tools .result.placeholder {font-size:16px;color:var(--muted);}
@@ -36,7 +39,7 @@
 #date-tools .table-wrap {max-width:100%;overflow-x:auto;}
 #date-tools table {width:100%;border-collapse:collapse;font-size:15px;margin-top:20px;}
 #date-tools th,#date-tools td {border-bottom:1px solid var(--line);padding:10px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}
-#date-tools th {background:#f2f6f0;}
+#date-tools th {background:var(--pale);}
 #date-tools caption {text-align:left;font-weight:700;margin-bottom:10px;}
 #date-tools .table-panel .output {margin-top:20px;min-height:100px;}
 #date-tools .inline-inputs {display:flex;gap:14px;flex-wrap:wrap;}

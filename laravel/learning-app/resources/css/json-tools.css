@@ -16,14 +16,14 @@
     display: block;
     width: 100%;
     padding: 8px 12px;
-    border: 1px solid #94aa9f;
+    border: 1px solid var(--field-border);
     border-radius: 10px;
     background: white;
     color: var(--ink);
 }
 
 .json-tools .json-file-picker { position: relative; }
-.json-tools .json-file-picker:focus-within { outline: 3px solid #b76722; outline-offset: 4px; }
+.json-tools .json-file-picker:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; }
 .json-tools .json-file-picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 
 .json-tools textarea {
@@ -55,7 +55,7 @@
     text-align: left;
 }
 
-.json-tools th { background: #edf2e9; }
+.json-tools th { background: var(--pale); }
 .json-tools .json-error { color: #932a23; }
 .json-tools p { overflow-wrap: anywhere; white-space: pre-line; }
 

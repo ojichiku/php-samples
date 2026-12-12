@@ -21,7 +21,7 @@
 .character-encoding .encoding-fields pre {
     min-width: 0;
     width: 100%;
-    border: 1px solid #91a18d;
+    border: 1px solid var(--field-border);
     border-radius: 10px;
     padding: 8px 12px;
     font-size: 1rem;
@@ -35,7 +35,7 @@
     overflow: auto;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
-    background: #f3f5ef;
+    background: var(--pale);
 }
 
 .character-encoding .encoding-fields p {

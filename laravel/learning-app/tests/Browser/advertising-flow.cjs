@@ -30,7 +30,7 @@ const {chromium} = require('playwright');
                     assert.ok(await page.evaluate(() => {
                         const ads = document.querySelectorAll('.ad-slot');
                         const tools = document.querySelector('[aria-labelledby="tools-heading"]');
-                        return document.querySelector('.hero').getBoundingClientRect().bottom <= ads[0].getBoundingClientRect().top
+                        return document.querySelector('[aria-labelledby="catalog-search-heading"]').getBoundingClientRect().bottom <= ads[0].getBoundingClientRect().top
                             && ads[0].getBoundingClientRect().bottom <= tools.getBoundingClientRect().top
                             && tools.getBoundingClientRect().bottom <= ads[1].getBoundingClientRect().top;
                     }));

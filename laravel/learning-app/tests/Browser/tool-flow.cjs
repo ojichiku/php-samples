@@ -34,6 +34,11 @@ async function noOverflow(page) {
             assert.equal(page.url(), base + '/password-generator/generate');
             assert.equal((await page.goto(base)).status(), 200);
             await noOverflow(page);
+            // 個別CSSが共通配色を上書きしていないか、最終的な描画色で確認する。
+            assert.equal(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).color), 'rgb(0, 59, 130)');
+            assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el, '::after').backgroundColor), 'rgb(255, 156, 35)');
+            assert.equal(await page.locator('.tool-card .button').first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(27, 117, 200)');
             if (width === 768) {
                 await page.locator('.tool-card').filter({has: page.getByRole('heading', {name: 'パスワード生成', exact: true})}).getByRole('link', {name: '開く', exact: true}).focus();
                 await page.keyboard.press('Enter');

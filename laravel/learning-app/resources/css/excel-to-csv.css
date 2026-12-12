@@ -12,7 +12,7 @@
     .csv-file-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
     .csv-file-row p { flex: 1 1 200px; min-width: 0; margin: 0; }
     .csv-file-picker { position: relative; display: inline-flex; }
-    .csv-file-picker:focus-within { outline: 3px solid #b76722; outline-offset: 3px; }
+    .csv-file-picker:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
     .csv-file-picker input {
         position: absolute;
         inset: 0;
@@ -27,7 +27,7 @@
     select, input[readonly] {
         min-height: 44px;
         max-width: 100%;
-        border: 1px solid #7b9586;
+        border: 1px solid var(--field-border);
         border-radius: 8px;
         background: white;
         padding: 6px 10px;
@@ -38,7 +38,7 @@
     .csv-settings :is(select, input) { display: block; width: 100%; margin-top: 4px; }
     .button:disabled { opacity: .55; cursor: default; }
     .csv-error { color: #972d25; }
-    .csv-table { overflow: auto; border: 1px solid #dce4dc; border-radius: 8px; }
+    .csv-table { overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
     table { border-collapse: collapse; min-width: 100%; }
-    td { padding: 8px 10px; min-width: 100px; border: 1px solid #dce4dc; overflow-wrap: anywhere; white-space: pre-wrap; }
+    td { padding: 8px 10px; min-width: 100px; border: 1px solid var(--line); overflow-wrap: anywhere; white-space: pre-wrap; }
 }

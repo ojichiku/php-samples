@@ -17,7 +17,7 @@
 .unix-time-converter .unix-fields :is(select, input, pre) {
     width: 100%;
     min-width: 0;
-    border: 1px solid #97aaa1;
+    border: 1px solid var(--field-border);
     border-radius: 10px;
     background: #fff;
     padding: .55rem .7rem;
@@ -25,6 +25,7 @@
 }
 
 .unix-time-converter .unix-fields pre {
+    background: var(--pale);
     min-height: 2.6rem;
     margin: 0;
     white-space: pre-wrap;
